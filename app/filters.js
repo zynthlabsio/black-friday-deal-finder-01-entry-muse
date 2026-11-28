@@ -52,7 +52,13 @@ export function sortDeals(list, key) {
 }
 
 export function bestDeal(all) {
-  return sortDeals(all, "discount")[0];
+  // "Best deal of the day" must be the best genuine deal, not the biggest
+  // percentage off an inflated list price: a 68% cut off a "was" the product
+  // rarely sells at (e.g. the Hisense 98-inch TV's $2,499.99 list) is a weaker
+  // deal than a smaller cut that is a tracked all-time low. Rank by verdict
+  // first (new-low > strong > decent > routine), then by discount, then by
+  // dollars saved.
+  return sortDeals(all, "verdict")[0];
 }
 
 export function totalSaving(all) {
